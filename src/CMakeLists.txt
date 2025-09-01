@@ -3,26 +3,14 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
+set(TS_FILES ${CMAKE_SOURCE_DIR}/resources/translations/WrapUp_zh_CN.ts)
+
 file(GLOB SOURCE_FILES *.cpp controller/*.cpp model/*.cpp)
-file(GLOB QML_FILES ${CMAKE_SOURCE_DIR}/resources/qml/*.qml)
-
-list(TRANSFORM QML_FILES REPLACE "${CMAKE_SOURCE_DIR}/resources/qml/" "" OUTPUT_VARIABLE QML_FILE_NAMES)
-
-# foreach(qml_file ${QML_FILES})
-#     get_filename_component(qml_name ${qml_file} NAME)
-#     message(STATUS "qml_file: ${qml_file} qml_name: ${qml_name}")
-#     set_source_files_properties(${qml_file} PROPERTIES
-#         QT_RESOURCE_ALIAS "${qml_name}"
-#     )
-# endforeach()
+file(GLOB QML_FILES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} qml/*.qml)
 
 message(STATUS "QML_FILES: ${QML_FILES}")
-message(STATUS "QML_FILE_NAMES: ${QML_FILE_NAMES}")
 
 qt_add_executable(WrapUp ${SOURCE_FILES})
-set_source_files_properties(${QML_FILES} PROPERTIES
-    QT_RESOURCE_ALIAS ${QML_FILE_NAMES}
-)
 qt_add_qml_module(WrapUp URI "com.cppmore.wrapup" VERSION 1.0 QML_FILES ${QML_FILES})
 qt_add_translations(WrapUp TS_FILES ${TS_FILES} LUPDATE_OPTIONS -no-obsolete)
 
