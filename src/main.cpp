@@ -4,6 +4,16 @@
 #include <QLocale>
 #include <QTranslator>
 #include <QDebug>
+#include <QDirIterator>
+
+void dumpResources()
+{
+    qDebug() << "Listing QRC resource tree:";
+    QDirIterator it(":", QDirIterator::Subdirectories);  // 注意 ":" 就是 qrc:/ 的根
+    while (it.hasNext()) {
+        qDebug() << it.next();
+    }
+}
 
 int main(int argc, char** argv)
 {
@@ -11,6 +21,7 @@ int main(int argc, char** argv)
     QQmlApplicationEngine engine;
 
     qDebug() << "Qt Version:" << QT_VERSION_STR;
+    dumpResources();
 
     QTranslator translator;
     auto languages = QLocale::system().uiLanguages();
